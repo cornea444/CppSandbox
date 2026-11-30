@@ -1,0 +1,27 @@
+# 1. Игнорируем абсолютно всё в корне проекта
+/*
+
+# 2. Разрешаем сам файл .gitignore и файл запуска проекта
+!.gitignore
+!*.uproject
+
+# 3. Разрешаем папки с исходным кодом и конфигурациями
+!/Source/
+!/Config/
+
+# 4. Исключаем временные и скомпилированные файлы внутри разрешенных папок
+Binaries/
+Intermediate/
+DerivedDataCache/
+Saved/
+.vs/
+.vscode/
+.idea/
+*.VC.db
+*.opensdf
+*.opendb
+*.sdf
+*.sln
+*.suo
+*.xcodeproj
+*.xcworkspace
