@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "TimerManager.h"
 #include "HumanCharacter.generated.h"
 
 UCLASS() class CPPSANDOX_API AHumanCharacter : public ACharacter {

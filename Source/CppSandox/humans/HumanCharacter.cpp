@@ -2,7 +2,7 @@
 #include "TimerManager.h"
 
 AHumanCharacter::AHumanCharacter() {
-  
+
   PrimaryActorTick.bCanEverTick = true;
 }
 
@@ -41,7 +41,7 @@ void AHumanCharacter::UseStamina(float StaminaAmount, float DeltaTime) {
   if (!bIsAlive) {
     return;
   }
-  if (bISSprinting == false) {
+  if (bISSprinting == true) {
     Stamina -= StaminaAmount * DeltaTime;
   }
   Stamina = FMath::Clamp(Stamina, 0.0f, MaxStamina);
@@ -63,6 +63,8 @@ void AHumanCharacter::StaminaRegeneration(float DeltaTime) {
   if (!bIsAlive) {
     return;
   }
-  Stamina += 1.0f * DeltaTime;
+  if (bISSprinting == false) {
+    Stamina += 1.0f * DeltaTime;
+  }
   Stamina = FMath::Clamp(Stamina, 0.0f, MaxStamina);
 }
