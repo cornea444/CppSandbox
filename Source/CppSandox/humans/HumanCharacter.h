@@ -3,7 +3,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "TimerManager.h"
-#include "HumanCharacter.generated.h"
+#include "HumanCharacter.generated.h" // always include this last
 
 UCLASS() class CPPSANDOX_API AHumanCharacter : public ACharacter {
   GENERATED_BODY()
@@ -19,7 +19,7 @@ public:
 protected:
   virtual void BeginPlay() override;
 
-  // Базовые функции у любого персонажа
+  // Base Character functions
   UFUNCTION(BlueprintCallable, Category = "Character")
   void ApplyDamage(float DamageAmount);
   UFUNCTION(BlueprintCallable, Category = "Character")
@@ -31,7 +31,7 @@ protected:
 
   FTimerHandle HealthRegenTimerHandle;
 
-  // Базовые характеристики персонажа
+  // Base Character stats
   UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
   float MaxHealth = 100.0f;
   UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
@@ -41,7 +41,8 @@ protected:
   float MaxStamina = 100.0f;
   UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
   float Stamina = 100.0f;
-
-  bool bIsAlive     = true;
-  bool bISSprinting = false;
+  UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
+  bool bIsAlive = true;
+  UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
+  bool bIsSprinting = false;
 };

@@ -10,7 +10,7 @@ AHumanCharacter::AHumanCharacter() {
 void AHumanCharacter::BeginPlay() {
   Super::BeginPlay();
 
-  // Запускаем таймер для регенерации здоровья каждые 60 секунд
+  // Start the health regeneration timer to call HealthRegeneration every 60 seconds 
   GetWorldTimerManager().SetTimer(HealthRegenTimerHandle, this, &AHumanCharacter::HealthRegeneration, 60.0f, true);
 }
 
@@ -25,7 +25,7 @@ void AHumanCharacter::SetupPlayerInputComponent(UInputComponent *PlayerInputComp
   Super::SetupPlayerInputComponent(PlayerInputComponent);
 }
 
-// Функция получения урона персонажем. Если здоровье меньше или равно нулю, то персонаж считается мертвым.
+// Take damage function
 void AHumanCharacter::ApplyDamage(float DamageAmount) {
   if (!bIsAlive) {
     return;
@@ -41,29 +41,27 @@ void AHumanCharacter::UseStamina(float StaminaAmount, float DeltaTime) {
   if (!bIsAlive) {
     return;
   }
-  if (bISSprinting == true) {
+  if (bIsSprinting == true) {
     Stamina -= StaminaAmount * DeltaTime;
   }
   Stamina = FMath::Clamp(Stamina, 0.0f, MaxStamina);
 }
 
+//Health regeneration function
 void AHumanCharacter::HealthRegeneration() {
   if (!bIsAlive) {
     return;
   }
   Health += 1.0f;
   Health = FMath::Clamp(Health, 0.0f, MaxHealth);
-
-  if (Health <= 0) {
-    bIsAlive = false;
-  }
 }
 
+// Stamina regeneration function
 void AHumanCharacter::StaminaRegeneration(float DeltaTime) {
   if (!bIsAlive) {
     return;
   }
-  if (bISSprinting == false) {
+  if (bIsSprinting == false) {
     Stamina += 1.0f * DeltaTime;
   }
   Stamina = FMath::Clamp(Stamina, 0.0f, MaxStamina);
