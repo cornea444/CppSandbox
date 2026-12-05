@@ -18,6 +18,7 @@ public:
 protected:
   virtual void BeginPlay() override;
 
+
   // Base Character functions
   UFUNCTION(BlueprintCallable, Category = "Character")
   void ApplyDamage(float DamageAmount);
