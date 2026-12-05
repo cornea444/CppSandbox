@@ -10,10 +10,6 @@ UCLASS(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent)) class CPPSAN
 public:
   UStaminaComponent();
 
-public:
-  virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction *ThisTickFunction) override;
-
-
 protected:
   virtual void BeginPlay() override;
 

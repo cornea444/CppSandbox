@@ -15,15 +15,9 @@ void UStaminaComponent::BeginPlay()
 {
 	Super::BeginPlay();	
 }
-
-// Called every frame
-void UStaminaComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
-{
-	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
-}
 // Check enough stamina and consume it if possible
 bool UStaminaComponent::TryConsumeStamina(float StaminaAmount) {
-  if (StaminaAmount < 0.0f) {
+  if (StaminaAmount <= 0.0f) {
     return false; // Invalid stamina amount
   }
   if (CurrentStamina >= StaminaAmount) {
@@ -32,5 +26,11 @@ bool UStaminaComponent::TryConsumeStamina(float StaminaAmount) {
   }
   return false;
 }
-
+// Regenerate stamina over time
+void UStaminaComponent::RegenerateStamina(float DeltaTime) {
+  if (CurrentStamina < MaxStamina) {
+    CurrentStamina += StaminaRegenRate * DeltaTime;
+    CurrentStamina = FMath::Clamp(CurrentStamina, 0.0f, MaxStamina);
+  }
+}
 
