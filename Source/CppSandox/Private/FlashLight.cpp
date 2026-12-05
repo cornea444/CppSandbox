@@ -12,7 +12,7 @@ void UFlashLight::BeginPlay() {
 
   // получение владельца компонента
   if (Owner = GetOwner()) {
-    if (UEnhancedInputComponent *InputComponent = Cast<UEnhancedInputComponent>(Owner->FindComponentByClass<UEnhancedInputComponent>())) {
+    if (UEnhancedInputComponent* InputComponent = Cast<UEnhancedInputComponent>(Owner->FindComponentByClass<UEnhancedInputComponent>())) {
       InputComponent->BindAction(ToggleFlashLightAction, ETriggerEvent::Triggered, this, &UFlashLight::ToggleFlashLight);
     }
   }
@@ -22,7 +22,7 @@ void UFlashLight::BeginPlay() {
   if (!SpotLightComp)
     return;
 
-  // Синхронизация фонарика при старке
+  // Синхронизация фонарика при старте
   if (SpotLightComp) {
     SpotLightComp->SetVisibility(bIsEnabled);
   }

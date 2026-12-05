@@ -1,5 +1,6 @@
 #include "HumanCharacter.h"
 #include "TimerManager.h"
+#include "GameFramework/CharacterMovementComponent.h"
 
 AHumanCharacter::AHumanCharacter() {
 
@@ -9,6 +10,10 @@ AHumanCharacter::AHumanCharacter() {
 
 void AHumanCharacter::BeginPlay() {
   Super::BeginPlay();
+
+    if (UCharacterMovementComponent *MovementComp = GetCharacterMovement()) {
+    MovementComp->MaxWalkSpeed = NewSpeed;
+  }
 
   // Start the health regeneration timer to call HealthRegeneration every 60 seconds 
   GetWorldTimerManager().SetTimer(HealthRegenTimerHandle, this, &AHumanCharacter::HealthRegeneration, 60.0f, true);
@@ -37,6 +42,7 @@ void AHumanCharacter::ApplyDamage(float DamageAmount) {
   }
 }
 
+// UseStamina
 void AHumanCharacter::UseStamina(float StaminaAmount, float DeltaTime) {
   if (!bIsAlive) {
     return;
@@ -44,7 +50,28 @@ void AHumanCharacter::UseStamina(float StaminaAmount, float DeltaTime) {
   if (bIsSprinting == true) {
     Stamina -= StaminaAmount * DeltaTime;
   }
+  if (Stamina <= 0.0f) {
+    bIsSprinting = false;
+  }
   Stamina = FMath::Clamp(Stamina, 0.0f, MaxStamina);
+}
+// start sprinting function
+void AHumanCharacter::StartSprinting() {
+  if (!bIsAlive) {
+    return;
+  }
+  if (Stamina > 1.0f) {
+    bIsSprinting = true;
+
+  }
+}
+
+// Stop spirnting function
+void AHumanCharacter::StopSpinting() {
+  if (!bIsAlive) {
+    return;
+  }
+  bIsSprinting = false;
 }
 
 //Health regeneration function
