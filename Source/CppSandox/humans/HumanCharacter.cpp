@@ -57,6 +57,7 @@ void AHumanCharacter::UseStamina(float StaminaAmount, float DeltaTime) {
   }
   Stamina = FMath::Clamp(Stamina, 0.0f, MaxStamina);
 }
+
 // start sprinting function
 void AHumanCharacter::StartSprinting() {
   if (!bIsAlive) {

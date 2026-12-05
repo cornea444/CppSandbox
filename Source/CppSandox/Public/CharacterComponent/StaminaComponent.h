@@ -26,5 +26,5 @@ public:
   UFUNCTION(BlueprintCallable, Category = "Character")
   bool TryConsumeStamina(float StaminaAmount);
   UFUNCTION(BlueprintCallable, Category = "Character")
-  virtual void RegenerateStamina(float DeltaTime);
+  void RegenerateStamina(float DeltaTime);
 };

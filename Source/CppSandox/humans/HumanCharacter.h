@@ -47,10 +47,15 @@ protected:
   UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
   float Stamina = 100.0f;
   UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
+
+  float JumpStaminaCost = 15.0f;
+  UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
+  float SprintingStaminaCost = 1.0f;
+  UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
+
   float NewSpeed;
   UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
   bool bIsAlive = true;
   UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
   bool bIsSprinting = false;
-
 };
