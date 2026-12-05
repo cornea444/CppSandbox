@@ -30,7 +30,7 @@ protected:
   UFUNCTION(BlueprintCallable, Category = "Character")
   void StartSprinting();
   UFUNCTION(BlueprintCallable, Category = "Character")
-  void StopSpinting();
+  void StopSprinting();
 
 
   FTimerHandle HealthRegenTimerHandle;

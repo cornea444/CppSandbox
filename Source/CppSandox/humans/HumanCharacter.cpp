@@ -23,6 +23,7 @@ void AHumanCharacter::BeginPlay() {
 void AHumanCharacter::Tick(float DeltaTime) {
   Super::Tick(DeltaTime);
   StaminaRegeneration(DeltaTime);
+  UseStamina(1.0f, DeltaTime);
 }
 
 // Called to bind functionality to input
@@ -50,8 +51,9 @@ void AHumanCharacter::UseStamina(float StaminaAmount, float DeltaTime) {
   if (bIsSprinting == true) {
     Stamina -= StaminaAmount * DeltaTime;
   }
+
   if (Stamina <= 0.0f) {
-    bIsSprinting = false;
+    StopSprinting(); // Stop sprinting if stamina is 0
   }
   Stamina = FMath::Clamp(Stamina, 0.0f, MaxStamina);
 }
@@ -67,7 +69,7 @@ void AHumanCharacter::StartSprinting() {
 }
 
 // Stop spirnting function
-void AHumanCharacter::StopSpinting() {
+void AHumanCharacter::StopSprinting() {
   if (!bIsAlive) {
     return;
   }
