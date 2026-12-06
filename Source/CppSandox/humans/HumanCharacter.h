@@ -25,13 +25,7 @@ protected:
   UFUNCTION(BlueprintCallable, Category = "Character")
   void ApplyDamage(float DamageAmount);
   UFUNCTION(BlueprintCallable, Category = "Character")
-  void UseStamina(float StaminaAmount, float DeltaTime);
-  UFUNCTION(BlueprintCallable, Category = "Character")
   void HealthRegeneration();
-  UFUNCTION(BlueprintCallable, Category = "Character")
-  void StartSprinting();
-  UFUNCTION(BlueprintCallable, Category = "Character")
-  void StopSprinting();
 
 
   FTimerHandle HealthRegenTimerHandle;
@@ -47,13 +41,6 @@ protected:
   float Health = 100.0f;
 
   UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
-  float MaxStamina = 100.0f;
-  UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
-  float Stamina = 100.0f;
-  UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
-  float NewSpeed;
-  UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
   bool bIsAlive = true;
-  UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
-  bool bIsSprinting = false;
+
 };
