@@ -17,15 +17,17 @@ public:
   // Геттер, чтобы персонаж или UI могли узнать текущее ХП
   UFUNCTION(BlueprintPure, Category = "Health")
   float GetStamina() const {
-    return CurrentStamina;
+    return CurrentStaminaSC;
   }
   // Base Character stats variables
   UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
   float MaxStamina = 100.0f;
   UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
-  float CurrentStamina = 100.0f;
+  float CurrentStaminaSC = 100.0f;
   UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
   float StaminaRegenRate = 5.0f;
+  UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
+  float SprintCost = 5.0f;
 
   // functions
 public:

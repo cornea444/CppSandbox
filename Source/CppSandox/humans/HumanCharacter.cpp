@@ -5,8 +5,7 @@
 
 AHumanCharacter::AHumanCharacter() {
   // include the StaminaComponent in the constructor
-  StaminaComponent  = CreateDefaultSubobject<UStaminaComponent>(TEXT("StaminaComponent"));
-
+  StaminaComp = CreateDefaultSubobject<UStaminaComponent>(TEXT("StaminaComponent"));
 
 
   PrimaryActorTick.bCanEverTick = true;
@@ -15,9 +14,9 @@ AHumanCharacter::AHumanCharacter() {
 
 void AHumanCharacter::BeginPlay() {
   Super::BeginPlay();
-  /* if (UCharacterMovementComponent *MovementComp = GetCharacterMovement()) {
-    MovementComp->MaxWalkSpeed = NewSpeed;
-  }*/
+  if (UCharacterMovementComponent *MovementComp = GetCharacterMovement()) {
+    MovementComp->MaxWalkSpeed = NewWalkSpeed;
+  }
 
   // Start the health regeneration timer to call HealthRegeneration every 60 seconds
   GetWorldTimerManager().SetTimer(HealthRegenTimerHandle, this, &AHumanCharacter::HealthRegeneration, 60.0f, true);
@@ -27,12 +26,13 @@ void AHumanCharacter::BeginPlay() {
 void AHumanCharacter::Tick(float DeltaTime) {
   Super::Tick(DeltaTime);
 
-  if (StaminaComponent) {
-    float CurrentStamina = StaminaComponent->GetStamina();
+  StaminaComp->RegenerateStamina(DeltaTime);
 
+  if (StaminaComp) {
+    float CurrentStaminaHC = StaminaComp->GetStamina();
   }
 }
-    // Called to bind functionality to input
+// Called to bind functionality to input
 void AHumanCharacter::SetupPlayerInputComponent(UInputComponent *PlayerInputComponent) {
   Super::SetupPlayerInputComponent(PlayerInputComponent);
 }
@@ -57,4 +57,17 @@ void AHumanCharacter::HealthRegeneration() {
   }
 }
 
+// Sprinting
+void AHumanCharacter::StartSpinting(float DeltaTime) {
+  if (bIsSprinting) {
+    CurrentStaminaHC -= StaminaComp->SprintCost * DeltaTime;
+    NewWalkSpeed = 450.0f;
+    CurrentStaminaHC = FMath::Clamp(CurrentStaminaHC, 0.0f, StaminaComp->MaxStamina);
+  }
+}
 
+// Stop sprinting
+void AHumanCharacter::StopSprinting() {
+  if (bIsSprinting == true)
+    bIsSprinting = false;
+}
