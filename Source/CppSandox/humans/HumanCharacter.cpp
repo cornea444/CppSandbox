@@ -8,13 +8,16 @@ AHumanCharacter::AHumanCharacter() {
   StaminaComponent  = CreateDefaultSubobject<UStaminaComponent>(TEXT("StaminaComponent"));
 
 
+
   PrimaryActorTick.bCanEverTick = true;
 }
 
 
 void AHumanCharacter::BeginPlay() {
   Super::BeginPlay();
-
+  if (StaminaComponent) {
+    UStaminaComponent *StaminaComp = Cast<UStaminaComponent>(StaminaComponent);
+  }
   /* if (UCharacterMovementComponent *MovementComp = GetCharacterMovement()) {
     MovementComp->MaxWalkSpeed = NewSpeed;
   }*/
@@ -26,9 +29,12 @@ void AHumanCharacter::BeginPlay() {
 // Called every frame
 void AHumanCharacter::Tick(float DeltaTime) {
   Super::Tick(DeltaTime);
-}
 
-// Called to bind functionality to input
+  if (StaminaComponent) {
+    StaminaComponent->RegenerateStamina(DeltaTime);
+  }
+}
+    // Called to bind functionality to input
 void AHumanCharacter::SetupPlayerInputComponent(UInputComponent *PlayerInputComponent) {
   Super::SetupPlayerInputComponent(PlayerInputComponent);
 }
@@ -47,11 +53,10 @@ void AHumanCharacter::ApplyDamage(float DamageAmount) {
 
 // Health regeneration function
 void AHumanCharacter::HealthRegeneration() {
-  if (!bIsAlive) {
+  if (bIsAlive) {
     Health += 1.0f;
     Health = FMath::Clamp(Health, 0.0f, MaxHealth);
   }
-  
 }
 
 

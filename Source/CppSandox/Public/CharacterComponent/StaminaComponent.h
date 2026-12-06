@@ -28,7 +28,7 @@ public:
   float StaminaRegenRate = 5.0f;
 
   // functions
-private:
+public:
   UFUNCTION(BlueprintCallable, Category = "Character")
   bool TryConsumeStamina(float StaminaAmount);
   UFUNCTION(BlueprintCallable, Category = "Character")
