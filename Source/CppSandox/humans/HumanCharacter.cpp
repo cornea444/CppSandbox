@@ -3,6 +3,9 @@
 #include "GameFramework/CharacterMovementComponent.h"
 
 AHumanCharacter::AHumanCharacter() {
+  // include the StaminaComponent in the constructor
+  StaminaComponent  = CreateDefaultSubobject<UStaminaComponent>(TEXT("StaminaComponent"));
+
 
   PrimaryActorTick.bCanEverTick = true;
 }
@@ -11,18 +14,17 @@ AHumanCharacter::AHumanCharacter() {
 void AHumanCharacter::BeginPlay() {
   Super::BeginPlay();
 
-    if (UCharacterMovementComponent *MovementComp = GetCharacterMovement()) {
+  if (UCharacterMovementComponent *MovementComp = GetCharacterMovement()) {
     MovementComp->MaxWalkSpeed = NewSpeed;
   }
 
-  // Start the health regeneration timer to call HealthRegeneration every 60 seconds 
+  // Start the health regeneration timer to call HealthRegeneration every 60 seconds
   GetWorldTimerManager().SetTimer(HealthRegenTimerHandle, this, &AHumanCharacter::HealthRegeneration, 60.0f, true);
 }
 
 // Called every frame
 void AHumanCharacter::Tick(float DeltaTime) {
   Super::Tick(DeltaTime);
-  StaminaRegeneration(DeltaTime);
   UseStamina(1.0f, DeltaTime);
 }
 
@@ -65,34 +67,24 @@ void AHumanCharacter::StartSprinting() {
   }
   if (Stamina > 1.0f) {
     bIsSprinting = true;
-
   }
 }
 
 // Stop spirnting function
 void AHumanCharacter::StopSprinting() {
-  if (!bIsAlive) {
-    return;
+  if (bIsAlive) {
+    bIsSprinting = false;
   }
-  bIsSprinting = false;
 }
 
-//Health regeneration function
+// Health regeneration function
 void AHumanCharacter::HealthRegeneration() {
   if (!bIsAlive) {
-    return;
+    Health += 1.0f;
+    Health = FMath::Clamp(Health, 0.0f, MaxHealth);
   }
-  Health += 1.0f;
-  Health = FMath::Clamp(Health, 0.0f, MaxHealth);
+  
 }
 
 // Stamina regeneration function
-void AHumanCharacter::StaminaRegeneration(float DeltaTime) {
-  if (!bIsAlive) {
-    return;
-  }
-  if (bIsSprinting == false) {
-    Stamina += 1.0f * DeltaTime;
-  }
-  Stamina = FMath::Clamp(Stamina, 0.0f, MaxStamina);
-}
+

@@ -4,6 +4,8 @@
 #include "GameFramework/Character.h"
 #include "HumanCharacter.generated.h" // always include this last
 
+class UStaminaComponent;
+
 UCLASS() class CPPSANDOX_API AHumanCharacter : public ACharacter {
   GENERATED_BODY()
 
@@ -27,14 +29,16 @@ protected:
   UFUNCTION(BlueprintCallable, Category = "Character")
   void HealthRegeneration();
   UFUNCTION(BlueprintCallable, Category = "Character")
-  void StaminaRegeneration(float DeltaTime);
-  UFUNCTION(BlueprintCallable, Category = "Character")
   void StartSprinting();
   UFUNCTION(BlueprintCallable, Category = "Character")
   void StopSprinting();
 
 
   FTimerHandle HealthRegenTimerHandle;
+
+  // Get Stamina Component
+  UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Stamina")
+  UStaminaComponent *StaminaComponent;
 
   // Base Character stats
   UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
@@ -47,12 +51,6 @@ protected:
   UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
   float Stamina = 100.0f;
   UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
-
-  float JumpStaminaCost = 15.0f;
-  UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
-  float SprintingStaminaCost = 1.0f;
-  UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
-
   float NewSpeed;
   UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
   bool bIsAlive = true;

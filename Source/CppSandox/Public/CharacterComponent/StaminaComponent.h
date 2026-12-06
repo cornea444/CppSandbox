@@ -14,6 +14,11 @@ protected:
   virtual void BeginPlay() override;
 
 public:
+  // Геттер, чтобы персонаж или UI могли узнать текущее ХП
+  UFUNCTION(BlueprintPure, Category = "Health")
+  float GetStamina() const {
+    return CurrentStamina;
+  }
   // Base Character stats variables
   UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
   float MaxStamina = 100.0f;
@@ -23,6 +28,7 @@ public:
   float StaminaRegenRate = 5.0f;
 
   // functions
+private:
   UFUNCTION(BlueprintCallable, Category = "Character")
   bool TryConsumeStamina(float StaminaAmount);
   UFUNCTION(BlueprintCallable, Category = "Character")
