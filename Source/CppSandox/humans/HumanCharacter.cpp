@@ -15,9 +15,6 @@ AHumanCharacter::AHumanCharacter() {
 
 void AHumanCharacter::BeginPlay() {
   Super::BeginPlay();
-  if (StaminaComponent) {
-    UStaminaComponent *StaminaComp = Cast<UStaminaComponent>(StaminaComponent);
-  }
   /* if (UCharacterMovementComponent *MovementComp = GetCharacterMovement()) {
     MovementComp->MaxWalkSpeed = NewSpeed;
   }*/
@@ -31,7 +28,8 @@ void AHumanCharacter::Tick(float DeltaTime) {
   Super::Tick(DeltaTime);
 
   if (StaminaComponent) {
-    StaminaComponent->RegenerateStamina(DeltaTime);
+    float CurrentStamina = StaminaComponent->GetStamina();
+
   }
 }
     // Called to bind functionality to input
