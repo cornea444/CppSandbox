@@ -5,6 +5,7 @@
 #include "HumanCharacter.generated.h" // always include this last
 
 class UStaminaComponent;
+class UCharacterMovementComponent;
 
 UCLASS() class CPPSANDOX_API AHumanCharacter : public ACharacter {
   GENERATED_BODY()
@@ -35,10 +36,10 @@ protected:
   FTimerHandle HealthRegenTimerHandle;
 
   // Get Stamina Component
-  UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Stamina")
+  UPROPERTY()
   UStaminaComponent *StaminaComp;
-  UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Stamina")
-  UCharacterMovementComponent *MovementComp = GetCharacterMovement();
+  UPROPERTY()
+  UCharacterMovementComponent *MovementComp;
 
   // Base Character stats
   UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")

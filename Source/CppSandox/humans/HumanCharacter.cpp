@@ -15,6 +15,7 @@ AHumanCharacter::AHumanCharacter() {
 void AHumanCharacter::BeginPlay() {
   Super::BeginPlay();
   
+  MovementComp = GetCharacterMovement();
 
   // Start the health regeneration timer to call HealthRegeneration every 60 seconds
   GetWorldTimerManager().SetTimer(HealthRegenTimerHandle, this, &AHumanCharacter::HealthRegeneration, 60.0f, true);
@@ -23,11 +24,10 @@ void AHumanCharacter::BeginPlay() {
 // Called every frame
 void AHumanCharacter::Tick(float DeltaTime) {
   Super::Tick(DeltaTime);
-
-  StaminaComp->RegenerateStamina(DeltaTime);
-
   if (StaminaComp) {
     StaminaComp->GetStamina();
+  StaminaComp->RegenerateStamina(DeltaTime);
+
   }
 }
 // Called to bind functionality to input
