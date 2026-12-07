@@ -25,7 +25,6 @@ void AHumanCharacter::BeginPlay() {
 void AHumanCharacter::Tick(float DeltaTime) {
   Super::Tick(DeltaTime);
   if (StaminaComp) {
-    StaminaComp->GetStamina();
     StaminaComp->RegenerateStamina(DeltaTime);
   }
   if (bIsSprinting) {
@@ -69,7 +68,8 @@ void AHumanCharacter::StartSpinting(float DeltaTime) {
 
 // Stop sprinting
 void AHumanCharacter::StopSprinting() {
-  if (bIsSprinting == true)
+  if (MovementComp) {
     bIsSprinting = false;
-  MovementComp->MaxWalkSpeed = 300;
+    MovementComp->MaxWalkSpeed = 300;
+  }
 }
