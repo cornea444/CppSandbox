@@ -29,7 +29,11 @@ void AHumanCharacter::Tick(float DeltaTime) {
   StaminaComp->RegenerateStamina(DeltaTime);
 
   }
+  if (bIsSprinting) {
+    StartSpinting(DeltaTime);
+  }
 }
+
 // Called to bind functionality to input
 void AHumanCharacter::SetupPlayerInputComponent(UInputComponent *PlayerInputComponent) {
   Super::SetupPlayerInputComponent(PlayerInputComponent);
@@ -57,9 +61,9 @@ void AHumanCharacter::HealthRegeneration() {
 
 // Sprinting
 void AHumanCharacter::StartSpinting(float DeltaTime) {
-  if (StaminaComp && StaminaComp->TryConsumeStamina(StaminaComp->SprintCost) == true) {
+  if (MovementComp && StaminaComp && StaminaComp->TryConsumeStamina(StaminaComp->SprintCost) == true) {
     MovementComp->MaxWalkSpeed = 450;
-    StaminaComp->CurrentStamina = FMath::Clamp(StaminaComp->CurrentStamina, 0.0f, StaminaComp->MaxStamina);
+    bIsSprinting = true;
   }
 }
 
