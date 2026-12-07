@@ -14,9 +14,7 @@ AHumanCharacter::AHumanCharacter() {
 
 void AHumanCharacter::BeginPlay() {
   Super::BeginPlay();
-  if (UCharacterMovementComponent *MovementComp = GetCharacterMovement()) {
-    MovementComp->MaxWalkSpeed = NewWalkSpeed;
-  }
+  
 
   // Start the health regeneration timer to call HealthRegeneration every 60 seconds
   GetWorldTimerManager().SetTimer(HealthRegenTimerHandle, this, &AHumanCharacter::HealthRegeneration, 60.0f, true);
@@ -29,7 +27,7 @@ void AHumanCharacter::Tick(float DeltaTime) {
   StaminaComp->RegenerateStamina(DeltaTime);
 
   if (StaminaComp) {
-    StaminaComp->CurrentStaminaSC = StaminaComp->GetStamina();
+    StaminaComp->GetStamina();
   }
 }
 // Called to bind functionality to input
@@ -59,10 +57,9 @@ void AHumanCharacter::HealthRegeneration() {
 
 // Sprinting
 void AHumanCharacter::StartSpinting(float DeltaTime) {
-  if (bIsSprinting) {
-    CurrentStaminaHC -= StaminaComp->SprintCost * DeltaTime;
-    NewWalkSpeed = 450.0f;
-    CurrentStaminaHC = FMath::Clamp(CurrentStaminaHC, 0.0f, StaminaComp->MaxStamina);
+  if (StaminaComp && StaminaComp->TryConsumeStamina(StaminaComp->SprintCost) == true) {
+    MovementComp->MaxWalkSpeed = 450;
+    StaminaComp->CurrentStamina = FMath::Clamp(StaminaComp->CurrentStamina, 0.0f, StaminaComp->MaxStamina);
   }
 }
 

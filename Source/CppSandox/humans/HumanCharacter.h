@@ -37,6 +37,8 @@ protected:
   // Get Stamina Component
   UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Stamina")
   UStaminaComponent *StaminaComp;
+  UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Stamina")
+  UCharacterMovementComponent *MovementComp = GetCharacterMovement();
 
   // Base Character stats
   UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")

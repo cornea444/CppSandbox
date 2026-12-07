@@ -20,17 +20,17 @@ bool UStaminaComponent::TryConsumeStamina(float StaminaAmount) {
   if (StaminaAmount <= 0.0f) {
     return false; // Invalid stamina amount
   }
-  if (CurrentStaminaSC >= StaminaAmount) {
-    CurrentStaminaSC -= StaminaAmount;
+  if (CurrentStamina >= StaminaAmount) {
+    CurrentStamina -= StaminaAmount;
     return true;
   }
   return false;
 }
 // Regenerate stamina over time
 void UStaminaComponent::RegenerateStamina(float DeltaTime) {
-  if (CurrentStaminaSC < MaxStamina) {
-    CurrentStaminaSC += StaminaRegenRate * DeltaTime;
-    CurrentStaminaSC = FMath::Clamp(CurrentStaminaSC, 0.0f, MaxStamina);
+  if (CurrentStamina < MaxStamina) {
+    CurrentStamina += StaminaRegenRate * DeltaTime;
+    CurrentStamina = FMath::Clamp(CurrentStamina, 0.0f, MaxStamina);
   }
 }
 
