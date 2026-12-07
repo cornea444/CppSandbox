@@ -44,8 +44,6 @@ protected:
   UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
   float Health = 100.0f;
   UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
-  float CurrentStaminaHC;
-  UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
   float NewWalkSpeed;
 
   UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")

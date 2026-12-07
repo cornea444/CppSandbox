@@ -29,7 +29,7 @@ void AHumanCharacter::Tick(float DeltaTime) {
   StaminaComp->RegenerateStamina(DeltaTime);
 
   if (StaminaComp) {
-    float CurrentStaminaHC = StaminaComp->GetStamina();
+    StaminaComp->CurrentStaminaSC = StaminaComp->GetStamina();
   }
 }
 // Called to bind functionality to input
