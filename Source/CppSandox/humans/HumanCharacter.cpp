@@ -61,6 +61,7 @@ void AHumanCharacter::HealthRegeneration() {
 void AHumanCharacter::StartSpinting(float DeltaTime) {
   if (MovementComp && StaminaComp && StaminaComp->TryConsumeStamina(StaminaComp->SprintCost * DeltaTime) == true) {
     MovementComp->MaxWalkSpeed = 450;
+    bIsSprinting = true;
   } else {
     StopSprinting();
   }
