@@ -74,10 +74,10 @@ void AHumanCharacter::StartSprinting() {
 void AHumanCharacter::ContinueSprinting(float DeltaTime) {
   if (!StaminaComp || !bIsSprinting)
     return;
-  StaminaComp->TryConsumeStamina(StaminaComp->SprintCost * DeltaTime);
-  if (StaminaComp->TryConsumeStamina(false)) {
-    StopSprinting();
-  }
+  bool bWasConsumed = StaminaComp->TryConsumeStamina(StaminaComp->SprintCost * DeltaTime);
+    if (bWasConsumed == false) {
+      StopSprinting();
+    }
 }
 // Stop sprinting
 void AHumanCharacter::StopSprinting() {
