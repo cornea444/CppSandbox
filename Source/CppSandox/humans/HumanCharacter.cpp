@@ -74,17 +74,16 @@ void AHumanCharacter::StartSprinting() {
 void AHumanCharacter::ContinueSprinting(float DeltaTime) {
   if (!StaminaComp || !bIsSprinting)
     return;
-  if (StaminaComp->GetStamina() > 0.0f || StaminaComp->TryConsumeStamina(DeltaTime) == false) {
-    StaminaComp->TryConsumeStamina(StaminaComp->SprintCost * DeltaTime);
-  } else {
+  StaminaComp->TryConsumeStamina(StaminaComp->SprintCost * DeltaTime);
+  if (StaminaComp->TryConsumeStamina(false)) {
     StopSprinting();
   }
 }
 // Stop sprinting
 void AHumanCharacter::StopSprinting() {
+  bIsSprinting = false;
   if (MovementComp == nullptr) {
     return;
   }
-  bIsSprinting = false;
   MovementComp->MaxWalkSpeed = WalkSpeed;
 }
