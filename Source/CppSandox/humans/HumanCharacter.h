@@ -60,9 +60,6 @@ protected:
   float SprintSpeed = 500.0f;
 
   UPROPERTY(EditAnywhere, Category = "Character")
-  float NewWalkSpeed;
-
-  UPROPERTY(EditAnywhere, Category = "Character")
   bool bIsAlive = true;
   UPROPERTY(EditAnywhere, Category = "Character")
   bool bIsSprinting = false;

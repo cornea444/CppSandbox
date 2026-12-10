@@ -57,18 +57,24 @@ void AHumanCharacter::HealthRegeneration() {
   }
 }
 
-// Sprinting
+// Start sprinting
 void AHumanCharacter::StartSprinting() {
+  if (bIsSprinting)
+    return;
+  if (MovementComp == nullptr)
+    return;
   if (!StaminaComp || StaminaComp->GetStamina() <= 0.0f)
     return;
 
   bIsSprinting = true;
   MovementComp->MaxWalkSpeed = SprintSpeed;
 }
+
+// Continue sprinting and consume stamina
 void AHumanCharacter::ContinueSprinting(float DeltaTime) {
   if (!StaminaComp || !bIsSprinting)
     return;
-  if (StaminaComp->GetStamina() > 0.0f) {
+  if (StaminaComp->GetStamina() > 0.0f || StaminaComp->TryConsumeStamina(DeltaTime) == false) {
     StaminaComp->TryConsumeStamina(StaminaComp->SprintCost * DeltaTime);
   } else {
     StopSprinting();
@@ -76,6 +82,9 @@ void AHumanCharacter::ContinueSprinting(float DeltaTime) {
 }
 // Stop sprinting
 void AHumanCharacter::StopSprinting() {
+  if (MovementComp == nullptr) {
+    return;
+  }
   bIsSprinting = false;
   MovementComp->MaxWalkSpeed = WalkSpeed;
 }
