@@ -18,17 +18,17 @@ void AHumanCharacter::BeginPlay() {
   MovementComp = GetCharacterMovement();
 
   // Start the health regeneration timer to call HealthRegeneration every 60 seconds
-  GetWorldTimerManager().SetTimer(HealthRegenTimerHandle, this, &AHumanCharacter::HealthRegeneration, 60.0f, true);
+  GetWorldTimerManager().SetTimer(HealthRegenTimerHandle, this, &AHumanCharacter::HealthRegeneration, HealthRegenInterval, true);
 }
 
 // Called every frame
 void AHumanCharacter::Tick(float DeltaTime) {
   Super::Tick(DeltaTime);
-  if (StaminaComp) {
+  if (StaminaComp && !bIsSprinting) {
     StaminaComp->RegenerateStamina(DeltaTime);
   }
   if (bIsSprinting) {
-    StartSpinting(DeltaTime);
+    ContinueSprinting(DeltaTime);
   }
 }
 
@@ -52,25 +52,30 @@ void AHumanCharacter::ApplyDamage(float DamageAmount) {
 // Health regeneration function
 void AHumanCharacter::HealthRegeneration() {
   if (bIsAlive) {
-    Health += 1.0f;
+    Health += HealthRegenRate;
     Health = FMath::Clamp(Health, 0.0f, MaxHealth);
   }
 }
 
 // Sprinting
-void AHumanCharacter::StartSpinting(float DeltaTime) {
-  if (MovementComp && StaminaComp && StaminaComp->TryConsumeStamina(StaminaComp->SprintCost * DeltaTime) == true) {
-    MovementComp->MaxWalkSpeed = 450;
-    bIsSprinting = true;
+void AHumanCharacter::StartSprinting() {
+  if (!StaminaComp || StaminaComp->GetStamina() <= 0.0f)
+    return;
+
+  bIsSprinting = true;
+  MovementComp->MaxWalkSpeed = SprintSpeed;
+}
+void AHumanCharacter::ContinueSprinting(float DeltaTime) {
+  if (!StaminaComp || !bIsSprinting)
+    return;
+  if (StaminaComp->GetStamina() > 0.0f) {
+    StaminaComp->TryConsumeStamina(StaminaComp->SprintCost * DeltaTime);
   } else {
     StopSprinting();
   }
 }
-
 // Stop sprinting
 void AHumanCharacter::StopSprinting() {
-  if (MovementComp) {
-    bIsSprinting = false;
-    MovementComp->MaxWalkSpeed = 300;
-  }
+  bIsSprinting = false;
+  MovementComp->MaxWalkSpeed = WalkSpeed;
 }

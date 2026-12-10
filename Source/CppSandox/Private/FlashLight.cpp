@@ -13,7 +13,7 @@ void UFlashLight::BeginPlay() {
   // получение владельца компонента
   if (Owner = GetOwner()) {
     if (UEnhancedInputComponent* InputComponent = Cast<UEnhancedInputComponent>(Owner->FindComponentByClass<UEnhancedInputComponent>())) {
-      InputComponent->BindAction(ToggleFlashLightAction, ETriggerEvent::Triggered, this, &UFlashLight::ToggleFlashLight);
+      InputComponent->BindAction(ToggleFlashLightAction, ETriggerEvent::Started, this, &UFlashLight::ToggleFlashLight);
     }
   }
 

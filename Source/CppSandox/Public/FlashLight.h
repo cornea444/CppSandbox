@@ -15,7 +15,9 @@ class CPPSANDOX_API UFlashLight : public UActorComponent {
 public:
   UPROPERTY()
   TObjectPtr<AActor> Owner = nullptr;
+  UPROPERTY()
   TObjectPtr<USpotLightComponent> SpotLightComp = nullptr;
+  UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "FlashLight")
   TObjectPtr<UInputAction> ToggleFlashLightAction = nullptr;
 
   UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "FlashLight")

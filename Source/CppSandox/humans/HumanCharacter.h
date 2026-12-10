@@ -25,11 +25,13 @@ protected:
   // Base Character functions
   UFUNCTION(BlueprintCallable, Category = "Character")
   void ApplyDamage(float DamageAmount);
-  UFUNCTION(BlueprintCallable, Category = "Character")
+  UFUNCTION(BlueprintCallable, Category = "Health")
   void HealthRegeneration();
-  UFUNCTION(BlueprintCallable, Category = "Character")
-  void StartSpinting(float DeltaTime);
-  UFUNCTION(BlueprintCallable, Category = "Character")
+  UFUNCTION(BlueprintCallable, Category = "Sprinting")
+  void StartSprinting();
+  UFUNCTION(BlueprintCallable, Category = "Sprinting")
+  void ContinueSprinting(float DeltaTime);
+  UFUNCTION(BlueprintCallable, Category = "Sprinting")
   void StopSprinting();
 
 
@@ -42,15 +44,26 @@ protected:
   UCharacterMovementComponent *MovementComp;
 
   // Base Character stats
-  UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
+  UPROPERTY(EditAnywhere, Category = "Health")
   float MaxHealth = 100.0f;
-  UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
+  UPROPERTY(EditAnywhere, Category = "Health")
   float Health = 100.0f;
-  UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
+  UPROPERTY(EditAnywhere, Category = "Health")
+  float HealthRegenRate = 1.0f;
+  UPROPERTY(EditAnywhere, Category = "Health")
+  float HealthRegenInterval = 60.0f; // seconds
+
+
+  UPROPERTY(EditAnywhere, Category = "Character")
+  float WalkSpeed = 300.0f;
+  UPROPERTY(EditAnywhere, Category = "Character")
+  float SprintSpeed = 500.0f;
+
+  UPROPERTY(EditAnywhere, Category = "Character")
   float NewWalkSpeed;
 
-  UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
+  UPROPERTY(EditAnywhere, Category = "Character")
   bool bIsAlive = true;
-  UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
+  UPROPERTY(EditAnywhere, Category = "Character")
   bool bIsSprinting = false;
 };
